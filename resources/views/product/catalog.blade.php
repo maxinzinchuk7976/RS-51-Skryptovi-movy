@@ -44,6 +44,7 @@
             <p class="error">{{ $message }}</p>
             @enderror
         </div>
+        @auth
         <div>
             <label for="client_name">Замовник</label>
             <input type="text" id="client_name" name="client_name" value="{{ request('client_name') }}" >
@@ -65,9 +66,13 @@
             @endforeach
             </select>
         </div>
+        @endauth
         <input type="hidden" name="sort" value="{{ request('sort') }}">
         <button type="submit">Пошук</button>
     </form>
+    <p>
+        <h2><a href="{{ route('order.create') }}"">Створити замовлення</a></h2>
+    </p>
 </div>
 <div style="float: right;">
     <table>
@@ -93,11 +98,13 @@
                 @elseif ($currentSort === '-cost') ↓ @endif
                 </a></th>
                 <th>Фото</th>
+                @auth
                 <th><a href="{{ route('product.index', array_merge( request()->except('sort', 'page'),['sort' => $currentSort === 'orders' ? '-orders' : 'orders'] )) }}">
-                Кількість замовлень @if ($currentSort === 'orders') ↑
+                Замовлення @if ($currentSort === 'orders') ↑
                 @elseif ($currentSort === '-orders') ↓ @endif
                 </a></th>
                 <th></th>
+                @endauth
             </tr>
         </thead>
         <tbody>
@@ -123,6 +130,7 @@
                 <td>
                     <img src="{{ asset($product->photo_path) }}" class="product-photo">
                 </td>
+                @auth
                 <td>
                     @forelse ($product->orders as $order)
                     <a href={{ route('order.show', $order) }}><span>
@@ -137,6 +145,7 @@
                         Редагувати
                     </a>
                 </td>
+                @endauth
             </tr>
             @endforeach
         </tbody>

@@ -23,11 +23,13 @@
     <strong>Ціна:</strong>
     {{ number_format($product->cost, 0, ',', ' ') }} грн
 </p>
+@auth
 <p>
     <a href="{{ route('product.edit', $product) }}">
         Редагувати
     </a>
 </p>
+@endauth
 <p>
     <a href="{{ route('product.index') }}">
         Повернутися до каталогу
