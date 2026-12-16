@@ -39,7 +39,7 @@
         }
         .header-content entry {
             text-align: center;
-            width: 10%;
+            width: 8.5%;
             height: 100%;
             border-style: solid;
             border-width: 0.1vw+0.1vh;
@@ -56,7 +56,7 @@
             text-decoration: none;
             color: black;
             font-family: Lobster;
-            font-size: 2vw;
+            font-size: 1.55vw;
         }
         main {
             padding-left:  0;
@@ -100,22 +100,34 @@
 </head>
     <body>
         <header class="header-content">
-            <entry style="width: 20%" > Облік товарів магазину одягу </entry>
+            <entry style="width: 15%" > Облік товарів магазину одягу </entry>
             <entry> <a href="{{ url('/about') }}">Про нас</a> </entry>
             <entry> <a href="{{ url('/contact') }}">Контакти</a> </entry>
-            <entry> <a href="{{ url('/.') }}">Панель керування</a> </entry>
+            <entry> <a href="{{ url('/.') }}">Головна сторінка</a> </entry>
             <entry> <a href="{{ url('/product/') }}">Каталог</a> </entry>
             <entry> <a href="{{ route('country.index') }}">Країни</a> </entry>
-            <entry style="width: 13%"> <a href="{{ url('/stats') }}">Статистика</a> </entry>
+            @auth
+            <entry style="width: 10%"> <a href="{{ url('/stats') }}">Статистика</a> </entry>
+            <entry> <a href="{{ route('blog.admin') }}">Керування блогом</a> </entry>
+            <entry> <a href="{{ route('users.index') }}">Користувачі</a> </entry>
+            <entry> <a href="{{ route('profile.edit') }}">Мій профіль</a></entry>
+            <form method="POST" action="{{ route('logout') }}">
+            @csrf <button type="submit"> Вийти ({{ auth()->user()->name }}) </button>
+            </form>
+            @endauth
+            @guest
+            <entry> <a href="{{ route('login') }}">Увійти</a> </entry>
+            <entry> <a href="{{ route('register') }}">Реєстрація</a> </entry>
+            @endguest
         </header>
         <main>
             <div id="content">
+                {{ $slot ?? '' }}
                 @yield('content')
             </div>
         </main>
         <footer>
-            <p>&copy; {{ date('Y') }} КПІ ім. Ігоря Сікорського. ВСІ ПРАВА ЗАХИЩЕНІ 2026 © </p>
-            <p>Зінчук Максим Віталійович РС-51</p>
+            <p>Зінчук Максим Віталійович РС-51 &copy; {{ date('Y') }} КПІ ім. Ігоря Сікорського. ВСІ ПРАВА ЗАХИЩЕНІ 2026 © </p>
         </footer>
     </body>
 </html>
